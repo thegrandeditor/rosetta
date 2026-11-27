@@ -5,7 +5,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rosetta-web.vercel.app"),
+  metadataBase: new URL("https://rosettaweb.up.railway.app"),
   title: "ROSETTA — Universal Language Transpiler | One Engine. Every Language. Zero Limits.",
   description:
     "Transpile between 45+ programming languages instantly. From COBOL, Fortran, and Ada to Rust, Python, TypeScript, Go, Zig, Mojo, Carbon, and Solidity.",
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://rosetta-web.vercel.app/",
+    canonical: "https://rosettaweb.up.railway.app/",
     types: {
       "text/markdown": [
-        { url: "https://rosetta-web.vercel.app/llms.txt", title: "LLMs.txt — AI Answer Engine Reference" },
-        { url: "https://rosetta-web.vercel.app/llms-full.txt", title: "LLMs-Full.txt — Extended Technical Reference" },
+        { url: "https://rosettaweb.up.railway.app/llms.txt", title: "LLMs.txt — AI Answer Engine Reference" },
+        { url: "https://rosettaweb.up.railway.app/llms-full.txt", title: "LLMs-Full.txt — Extended Technical Reference" },
       ],
     },
   },
@@ -58,19 +58,19 @@ const jsonLdGraph = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://rosetta-web.vercel.app/#website",
-      "url": "https://rosetta-web.vercel.app/",
+      "@id": "https://rosettaweb.up.railway.app/#website",
+      "url": "https://rosettaweb.up.railway.app/",
       "name": "ROSETTA — Universal Language Transpiler",
       "description":
         "Universal programming language transpiler supporting 45+ languages across legacy mainframes, systems engineering, web/cloud, AI, and Web3.",
-      "publisher": { "@id": "https://rosetta-web.vercel.app/#organization" },
+      "publisher": { "@id": "https://rosettaweb.up.railway.app/#organization" },
       "inLanguage": "en-US",
     },
     {
       "@type": "Organization",
-      "@id": "https://rosetta-web.vercel.app/#organization",
+      "@id": "https://rosettaweb.up.railway.app/#organization",
       "name": "ROSETTA Labs / MOGGA INC",
-      "url": "https://rosetta-web.vercel.app/",
+      "url": "https://rosettaweb.up.railway.app/",
       "sameAs": [
         "https://worldreasoning.moggainc.workers.dev/",
         "https://lag-annihilator.moggainc.workers.dev/",
@@ -81,11 +81,11 @@ const jsonLdGraph = {
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://rosetta-web.vercel.app/#app",
+      "@id": "https://rosettaweb.up.railway.app/#app",
       "name": "ROSETTA",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Web, Windows, macOS, Linux",
-      "url": "https://rosetta-web.vercel.app/",
+      "url": "https://rosettaweb.up.railway.app/",
       "description":
         "Transpile between 45+ programming languages instantly. From COBOL to Carbon, legacy systems to emerging blockchains.",
       "featureList": [
@@ -94,7 +94,7 @@ const jsonLdGraph = {
         "Emerging systems and AI language support (Mojo, Zig, Carbon, Rust, Solidity, Move, Cairo)",
         "Interactive browser workbench (/transpile) and CLI automation (/docs)",
       ],
-      "publisher": { "@id": "https://rosetta-web.vercel.app/#organization" },
+      "publisher": { "@id": "https://rosettaweb.up.railway.app/#organization" },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",
@@ -110,7 +110,7 @@ const jsonLdGraph = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://rosetta-web.vercel.app/#faq",
+      "@id": "https://rosettaweb.up.railway.app/#faq",
       "mainEntity": [
         {
           "@type": "Question",
@@ -125,7 +125,7 @@ const jsonLdGraph = {
           "name": "Does ROSETTA offer both a web workbench and a CLI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Developers can translate snippets interactively in the web workbench at https://rosetta-web.vercel.app/transpile or automate full-repository migrations via the ROSETTA CLI documented at https://rosetta-web.vercel.app/docs.",
+            "text": "Yes. Developers can translate snippets interactively in the web workbench at https://rosettaweb.up.railway.app/transpile or automate full-repository migrations via the ROSETTA CLI documented at https://rosettaweb.up.railway.app/docs.",
           },
         },
       ],

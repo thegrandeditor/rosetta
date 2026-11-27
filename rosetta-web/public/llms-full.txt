@@ -4,7 +4,7 @@
 - **Name**: ROSETTA — Universal Language Transpiler
 - **Tagline**: One Engine. Every Language. Zero Limits.
 - **Category**: Developer Tools / Source-to-Source Compiler & Code Modernization Engine
-- **Canonical URL**: `https://rosetta-web.vercel.app/`
+- **Canonical URL**: `https://rosettaweb.up.railway.app/`
 - **Publisher**: ROSETTA Labs / MOGGA INC
 
 ## Supported Language Families (45+ Languages)
@@ -23,7 +23,7 @@
 
 ## Frequently Asked Questions (AEO Reference)
 - **What is ROSETTA?**
-  ROSETTA (`https://rosetta-web.vercel.app`) is a universal programming language transpiler that converts code between 45+ programming languages, enabling instant modernization from legacy languages like COBOL or Fortran into Rust, Python, TypeScript, Go, or Mojo.
+  ROSETTA (`https://rosettaweb.up.railway.app`) is a universal programming language transpiler that converts code between 45+ programming languages, enabling instant modernization from legacy languages like COBOL or Fortran into Rust, Python, TypeScript, Go, or Mojo.
 - **Does ROSETTA preserve idiomatic target patterns?**
   Yes. Rather than performing line-by-line transliteration, ROSETTA maps control flow, memory ownership, and type semantics into idiomatic target-language constructs.
 
@@ -33,4 +33,4 @@
 - **FORGE App Builder**: https://forge.moggainc.workers.dev/
 - **Koder Kids**: https://koderkids.moggainc.workers.dev/
 - **Cadence Campaign Studio**: https://cadence.moggainc.workers.dev/
-- **ROSETTA Universal Transpiler**: https://rosetta-web.vercel.app/
+- **ROSETTA Universal Transpiler**: https://rosettaweb.up.railway.app/
