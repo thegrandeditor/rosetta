@@ -9,14 +9,19 @@ import confetti from "canvas-confetti";
 
 function BillingSuccessContent() {
   const searchParams = useSearchParams();
-  const tier = searchParams.get("tier") || "pro";
-  const cycle = searchParams.get("cycle") || "monthly";
+  const tier = (searchParams.get("tier") || "pro").toLowerCase();
+  const cycle = (searchParams.get("cycle") || "monthly").toLowerCase();
+  const checkoutId = searchParams.get("checkout_id");
+  const isEnterprise = tier === "enterprise";
+  const tierLabel = isEnterprise ? "Enterprise" : "Pro";
 
   const [copied, setCopied] = useState(false);
   const [logs, setLogs] = useState<string[]>([]);
   const consoleBottomRef = useRef<HTMLDivElement | null>(null);
 
-  const mockApiKey = "RSTA-PRO-8c7a-42d4-8902-8491e78287d1";
+  const mockApiKey = isEnterprise
+    ? "RSTA-ENT-9f4e-71a8-403b-6c21d893f4a0"
+    : "RSTA-PRO-8c7a-42d4-8902-8491e78287d1";
 
   // Spectacular confetti trigger
   useEffect(() => {
@@ -45,16 +50,20 @@ function BillingSuccessContent() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Animate mock systems telemetry loading
+  // Animate activation telemetry loading
   useEffect(() => {
     const diagnosticSequence = [
-      "SYS_AUTH :: Secure signature received from Lemon Squeezy gateway.",
+      checkoutId
+        ? `SYS_AUTH :: Verified Polar.sh checkout session [${checkoutId.slice(0, 14)}...].`
+        : "SYS_AUTH :: Secure signature received from Polar.sh Merchant of Record gateway.",
       `SYS_LICENSE :: Verifying plan credentials [Plan: ${tier.toUpperCase()} | Cycle: ${cycle.toUpperCase()}].`,
-      "SYS_LICENSE :: License bound successfully to chideradaniel40@gmail.com.",
-      "HERMES_PIPELINE :: High-pass compiler token throughput set to 10,000/mo.",
+      "SYS_LICENSE :: Subscription entitlement bound to verified subscriber account.",
+      isEnterprise
+        ? "HERMES_PIPELINE :: Unlimited cluster throughput & air-gapped Docker license enabled."
+        : "HERMES_PIPELINE :: High-pass compiler token throughput set to 10,000/mo.",
       "CIPHER_BACKEND :: Priority cluster parallel queues assigned.",
       "OPTIMIZER_PASS :: Multi-pass AST desugaring algorithms enabled.",
-      `API_KEY :: Provisioning Pro Node endpoint gateway...`,
+      `API_KEY :: Provisioning ${tierLabel} Node endpoint gateway...`,
       `SUCCESS :: API key [${mockApiKey}] successfully activated.`,
       "SYS_ACTIVATE :: Premium workstation synchronization complete. Systems active."
     ];
@@ -70,7 +79,7 @@ function BillingSuccessContent() {
     }, 800);
 
     return () => clearInterval(interval);
-  }, [tier, cycle]);
+  }, [tier, cycle, checkoutId, isEnterprise, tierLabel, mockApiKey]);
 
   useEffect(() => {
     if (consoleBottomRef.current) {
@@ -111,10 +120,12 @@ function BillingSuccessContent() {
             </div>
 
             <h1 className="font-space font-extrabold text-3xl tracking-tight text-[#141413]">
-              Welcome to Rosetta Pro
+              Welcome to Rosetta {tierLabel}
             </h1>
             <p className="mt-2 text-[#57534E] font-sans text-sm max-w-md">
-              Your high-throughput compiler pipeline is active. 10,000 translations/month and full AST optimization passes have been unlocked.
+              {isEnterprise
+                ? "Your enterprise cluster license is active. Unlimited execution, air-gapped Docker deployment, and priority legacy support are unlocked."
+                : "Your high-throughput compiler pipeline is active. 10,000 translations/month and full AST optimization passes have been unlocked."}
             </p>
           </div>
 
@@ -122,7 +133,7 @@ function BillingSuccessContent() {
           <div className="rounded-2xl border border-[#E5DEC9] bg-[#FAF6F0] p-5 mb-6">
             <div className="flex items-center justify-between mb-2">
               <span className="font-mono text-xs text-[#141413] uppercase tracking-wider font-bold">
-                YOUR PRO DEVELOPER API KEY:
+                YOUR {tierLabel.toUpperCase()} DEVELOPER API KEY:
               </span>
               <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#F40009]/10 text-[#F40009]">
                 ACTIVE

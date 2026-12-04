@@ -8,6 +8,7 @@ export default function PricingSection() {
   const router = useRouter();
   const [isAnnual, setIsAnnual] = useState(false);
   const [loadingTier, setLoadingTier] = useState<string | null>(null);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   const tiers = [
     {
@@ -68,6 +69,7 @@ export default function PricingSection() {
     }
 
     setLoadingTier(tierName);
+    setCheckoutError(null);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
@@ -78,15 +80,15 @@ export default function PricingSection() {
         }),
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.url) {
-          window.location.href = data.url;
-          return;
-        }
+      const data = await res.json();
+      if (res.ok && data.url) {
+        window.location.href = data.url;
+        return;
       }
+      setCheckoutError(data.error || "Unable to start checkout right now. Please try again.");
     } catch (e) {
       console.error("Checkout initiation error:", e);
+      setCheckoutError("Network error while connecting to checkout.");
     } finally {
       setLoadingTier(null);
     }
@@ -127,6 +129,12 @@ export default function PricingSection() {
             </span>
           </div>
         </div>
+
+        {checkoutError && (
+          <div className="max-w-xl mx-auto mb-8 px-4 py-3 rounded-xl border border-[#F40009]/30 bg-[#F40009]/5 text-center font-mono text-xs text-[#F40009]">
+            {checkoutError}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {tiers.map((tier) => {
